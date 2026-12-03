@@ -2719,12 +2719,12 @@
             }
 
             // A length from a CSV cell: 7.375, "7 3/8", 7-3/8, 3/8, optional " / in / mm suffix.
-            // Returns inches (converting from mm when metric), null when blank, NaN when unreadable.
+            // Explicit units override the CSV default. Return inches, null when blank, NaN when unreadable.
             function parseLength(raw, metric) {
-                const t = String(raw ?? "")
-                    .trim()
-                    .replace(/\s*(″|"|inches|inch|in|mm)$/i, "");
-                if (!t) return null;
+                const cell = String(raw ?? "").trim();
+                if (!cell) return null;
+                const suffix = cell.match(/(″|"|inches|inch|in|mm)$/i);
+                const t = suffix ? cell.slice(0, suffix.index).trimEnd() : cell;
                 let v = NaN;
                 if (/^\d*\.?\d+$/.test(t)) v = parseFloat(t);
                 else {
@@ -2735,7 +2735,8 @@
                             (m[2] ? +m[2] / +m[3] : 0);
                 }
                 if (!isFinite(v) || v < 0) return NaN;
-                return metric ? v / 25.4 : v;
+                const inMillimetres = suffix ? suffix[0].toLowerCase() === "mm" : metric;
+                return inMillimetres ? v / 25.4 : v;
             }
 
             // CSV header → field; matching ignores case, spaces and punctuation

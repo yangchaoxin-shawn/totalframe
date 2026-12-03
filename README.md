@@ -62,6 +62,8 @@ Turn on **Batch** to save up to 200 jobs. Saved jobs go to the **Job List**.
 
 **Import CSV** (next to Batch, or on the Job List) turns a spreadsheet into batch jobs. Choose a file or paste the rows, pick inches or millimetres, then review each row before adding.
 
+The unit selector applies to dimensions without a unit. A value such as `254 mm` or `10 in` keeps its stated unit regardless of the selector.
+
 ```
 Item,Window Width,Window Height,Frame Width,Frame Height,Orientation,Color,Mount Method,Window/Backer Only,Bottom Weight
 SN00701488/104,7.375,9.75,14,17,V,Warm,Hinge,Y,0.125
